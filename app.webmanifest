@@ -1,0 +1,16 @@
+{
+  "name": "profepablo_stem",
+  "description": "Puntos y recompensas para el aula. Idea original de EduPuntos.",
+  "short_name": "profepablo_stem",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#5125b6",
+  "background_color": "#f7f7fc",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

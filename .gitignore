@@ -1,0 +1,12 @@
+data/
+*.sqlite*
+*.pem
+*.key
+*.pfx
+.env*
+node_modules/
+backups/
+*.log
+*.zip
+
+Codigo-completo.md
