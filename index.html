@@ -1,19 +1,155 @@
 <!doctype html>
-<html lang="es">
-<head>
+<html lang="es"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#5125b6">
 <title>profepablo_stem · Idea original de EduPuntos</title>
-<link rel="manifest" href="/app.webmanifest">
-<link rel="icon" href="/icon.svg">
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header><div><img src="/icon.svg" width="36" height="36" alt=""><span>profepablo_stem<small>Idea original de EduPuntos</small></span></div><span id="role"></span></header>
-<main id="main">Cargando…</main>
-<nav hidden></nav>
-<dialog><form id="form"></form></dialog>
-<div id="notice" role="status"></div>
-<script type="module" src="/app.js"></script>
-</body></html>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzNCIgZmlsbD0iIzYwMmJkMCIvPgo8cGF0aCBkPSJNNjQgMTggNzkgNDggMTEyIDUzIDg4IDc2IDk0IDEwOSA2NCA5MyAzNCAxMDkgNDAgNzYgMTYgNTMgNDkgNDhaIiBzdHJva2U9IiNmZmNlNTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmY2U1MiIvPgo8cGF0aCBkPSJNNTEgNjggNjEgNzggODAgNTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU1MjJiZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K">
+<style>*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#251c43;background:#f6f6fc;--p:#5926bf;--muted:#645e77}
+body{margin:0;padding:0 16px 110px}
+main,header{max-width:850px;margin:auto}
+header,header div,.row,.actions,nav,.between{display:flex;align-items:center;gap:10px}
+header,.between{justify-content:space-between}
+header{height:80px}
+header div small{letter-spacing:0;font-size:12px;font-weight:500}header div{font-size:clamp(17px,5.6vw,21px);letter-spacing:-.8px;font-weight:850;color:#3f188a}
+button,input,select{font:inherit;min-width:0;border:0;border-radius:13px;padding:12px 16px}
+button{cursor:pointer;background:var(--p);color:white;font-weight:680;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover{filter:brightness(.95)}
+button:disabled{opacity:.55;cursor:default}
+button.soft,.tag{background:#efeafd;color:#5323b4}
+button.plain{background:transparent;color:var(--p);padding:8px}
+svg{width:21px;height:21px;flex:none}
+input,select{display:block;width:100%;background:white;color:#251c43;border:1px solid #dcd9e9;margin:6px 0 15px}
+label{font-size:.92rem;font-weight:620}
+input{font-size:16px}
+h1,h2,h3,p{margin:0 0 12px;line-height:1.3;overflow-wrap:anywhere}
+h1{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.7px}
+h2{font-size:1.2rem;letter-spacing:-.4px;margin:20px 0 14px}
+h3{font-size:1.1rem}
+p,small{color:var(--muted)}
+small{display:block;font-size:.86rem;font-weight:450}
+.hero{background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMzAgMjAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDI9Ii4zIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjc5YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYTAxZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxwYXRoIGlkPSJzIiBkPSJNMTEyIDQxUTExOSAyNiAxMjcgNDFMMTQ0IDcxIDE4MCA3NVExOTcgNzcgMTg1IDkwTDE1OSAxMTYgMTY1IDE1MlExNjggMTY3IDE1MyAxNjBMMTE5IDE0MyA4NiAxNjBRNzAgMTY3IDczIDE1MEw4MCAxMTUgNTQgOTBRNDEgNzYgNjAgNzVMOTUgNzFaIi8+CjxwYXRoIGlkPSJ4IiBkPSJNMC0xNFEyLTIgMTIgMFEyIDIgMCAxNFEtMiAyLTEyIDBRLTItMiAwLTE0Ii8+CjwvZGVmcz4KPGNpcmNsZSBjeD0iMTE5IiBjeT0iMTAwIiByPSI5MCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjA4Ii8+CjxlbGxpcHNlIGN4PSIxMTciIGN5PSIxMDAiIHJ4PSIxMTIiIHJ5PSI0MyIgdHJhbnNmb3JtPSJyb3RhdGUoLTI2IDExNyAxMDApIiBmaWxsPSJub25lIiBzdHJva2U9IiNkY2NiZmYiIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDExIDExOSAxMDApIj48dXNlIGhyZWY9IiNzIiB5PSI5IiBmaWxsPSIjZGM2ZDE2Ii8+PHVzZSBocmVmPSIjcyIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjZmZlNTg0IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTk1IDEwMiAxMTIgMTE4IDE0MyA4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTI1MDBjIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+CjxnIGZpbGw9IiNmZmY4YzMiPjx1c2UgaHJlZj0iI3giIHg9IjM4IiB5PSI0NiIvPjx1c2UgaHJlZj0iI3giIHg9IjE5OCIgeT0iMTQ1Ii8+PGNpcmNsZSBjeD0iMjciIGN5PSIxMTYiIHI9IjUiLz48Y2lyY2xlIGN4PSIxODciIGN5PSIzNSIgcj0iNCIvPjwvZz48L3N2Zz4K') right 4% center / min(33%,190px) auto no-repeat,linear-gradient(110deg,#432090,#712bda 68%,#8b57ed);border-radius:24px;color:white;padding:28px 34% 28px 26px;margin-bottom:22px}
+.hero p,.hero small{color:#f2edff}
+.hero button{background:white;color:#4b1da2;margin-top:6px}
+.hero strong{font-size:2rem;display:block}
+.card,.row,dialog{background:white;border-radius:18px;box-shadow:0 3px 14px #2a166007;border:1px solid #eae8f3;padding:18px}
+.row{width:100%;text-align:left;color:inherit;margin-bottom:9px;padding:13px;gap:12px;flex-wrap:wrap}
+.row b,.grow{flex:1;overflow-wrap:anywhere;min-width:90px}
+.row b{display:block}
+.avatar,.tag{display:inline-grid;place-items:center;border-radius:12px;font-weight:720}
+.avatar{width:44px;height:44px;background:#eae4ff;color:#5833bd}
+.row:nth-of-type(3n+2) .avatar{background:#dbf5ee;color:#12614d}
+.row:nth-of-type(3n+3) .avatar{background:#ffedcd;color:#875000}
+.tag{font-size:14px;padding:7px 10px}
+.actions,.between{flex-wrap:wrap}
+.actions{margin:12px 0}
+.actions button{flex:auto}
+nav{position:fixed;bottom:0;left:0;right:0;justify-content:center;background:white;border-top:1px solid #e4dff2;padding:9px 5px max(9px,env(safe-area-inset-bottom));gap:2px}
+nav button{flex-direction:column;font-size:12px;gap:3px;padding:7px 2px;flex:1;max-width:170px;background:white;color:#686079}
+nav button[aria-current=true]{background:#eee8ff;color:#5323b4}
+[hidden]{display:none}
+dialog{width:min(92%,430px);padding:24px;color:inherit}
+dialog::backdrop{background:#18083b80}
+dialog h2{margin-top:0}
+#notice:not(:empty){position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#27194a;color:white;border-radius:14px;padding:14px;max-width:440px;width:90%;text-align:center;z-index:2}
+.auth{max-width:460px;margin:3vh auto}
+.auth .card{padding:24px}
+a{color:var(--p)}
+.center{text-align:center}
+.error{color:#a1263d}
+.plus{color:#137156}
+.minus{color:#ac3049}
+code{font-size:1.1rem;user-select:all}
+@media(max-width:480px){header{height:68px}.hero{padding:22px 30% 22px 18px;background-position:right center,center}.hero button{font-size:.92rem;padding:10px}.between{gap:4px}.row{gap:8px}button{padding:11px}.row .plain{font-size:14px}}
+
+
+body{padding-bottom:30px}
+header,main{max-width:650px}
+.hero{margin-bottom:14px}
+output:not(:empty){display:block;background:#ebe5ff;padding:14px;border-radius:12px;margin:10px 0}
+summary{cursor:pointer;color:#5323b4;font-weight:700;padding:12px 0}
+details{margin-top:16px}
+details p{margin-top:8px}
+details.card{padding:8px 16px}
+</style></head>
+<body><header><div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzNCIgZmlsbD0iIzYwMmJkMCIvPgo8cGF0aCBkPSJNNjQgMTggNzkgNDggMTEyIDUzIDg4IDc2IDk0IDEwOSA2NCA5MyAzNCAxMDkgNDAgNzYgMTYgNTMgNDkgNDhaIiBzdHJva2U9IiNmZmNlNTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmY2U1MiIvPgo8cGF0aCBkPSJNNTEgNjggNjEgNzggODAgNTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU1MjJiZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K" width="36" height="36" alt=""><span>profepablo_stem<small>Idea original de EduPuntos</small></span></div></header>
+<main>
+<section class="hero"><small>Prueba de compatibilidad</small><h1>Tarjeta NFC</h1>
+<p>Activa NFC y acerca la tarjeta a la parte trasera del celular.</p>
+<button id="scan" type="button">Leer tarjeta</button></section>
+<output id="result" aria-live="polite"></output>
+<noscript>Activa JavaScript para leer tarjetas.</noscript>
+<small>Usa Chrome en Android. La prueba no guarda identificadores ni modifica puntos.</small>
+<h2>Mi aula · Ejemplo</h2>
+<div class="row"><span class="avatar">AL</span><b>Ana López<small>7° A · Perfil ficticio</small></b><span class="tag">15 pts</span></div>
+<details class="card"><summary>Ver historial de ejemplo</summary>
+<div class="between"><p>Participación</p><p class="plus">+5 pts</p></div>
+<div class="between"><p>Trabajo en equipo</p><p class="plus">+10 pts</p></div>
+</details>
+<details class="card"><summary>¿Cómo entro al panel docente?</summary>
+<p>El panel funciona en la PC del docente. Abre Iniciar.cmd en la carpeta del proyecto y visita <strong>http://localhost:3210</strong> en esa misma PC.</p>
+<p>Esta página pública solo permite probar tarjetas y ver un ejemplo.</p></details>
+</main><script>
+// Solo lectura. Un identificador sirve para buscar, nunca para autenticar.
+function readCard(signal, timeout = 20000) {
+  if (!window.isSecureContext || location.protocol === 'file:') {
+    throw Error('Abre la prueba desde un sitio HTTPS en Chrome para Android.')
+  }
+  if (!window.NDEFReader) throw Error('Web NFC no está disponible. Prueba Chrome en Android en un teléfono con NFC.')
+  const reader = new NDEFReader()
+  const control = new AbortController()
+  return new Promise((resolve, reject) => {
+    function cancel() { finish(null, 'Lectura cancelada.') }
+    function finish(value, error) {
+      clearTimeout(timer)
+      signal.removeEventListener('abort', cancel)
+      reader.onreading = reader.onreadingerror = null
+      control.abort()
+      if (error) reject(Error(error))
+      else resolve(value)
+    }
+    const timer = setTimeout(() => finish(null, 'Sin lectura. Revisa NFC, desbloquea el teléfono y acerca una sola tarjeta a la parte trasera.'), timeout)
+    if (signal.aborted) return cancel()
+    signal.addEventListener('abort', cancel, {once:true})
+    reader.onreadingerror = () => finish(null, 'No se pudo leer NDEF. Prueba otra posición o verifica el modelo de tarjeta.')
+    reader.onreading = ({serialNumber, message}) => {
+      const id = (serialNumber || '').toLowerCase().replace(/[:-]/g,'')
+      if (!/^(?:[0-9a-f]{2}){3,32}$/.test(id)) {
+        return finish(null, 'Tarjeta detectada sin número de serie utilizable. Prueba otra tarjeta.')
+      }
+      finish({id, records:message.records.length})
+    }
+    reader.scan({signal:control.signal}).catch(e => {
+      if (!control.signal.aborted) finish(null, e.name === 'NotAllowedError'
+        ? 'Permiso denegado. Habilita NFC en los permisos del sitio.'
+        : 'No se pudo iniciar la lectura. Revisa NFC y los permisos de Chrome.')
+    })
+  })
+}
+
+const button = document.querySelector('#scan')
+const result = document.querySelector('#result')
+let previous, controller
+button.onclick = async () => {
+  if (controller) return controller.abort()
+  controller = new AbortController()
+  button.textContent = 'Cancelar'
+  result.textContent = 'Esperando la tarjeta…'
+  try {
+    const card = await readCard(controller.signal)
+    result.textContent = previous
+      ? previous === card.id
+        ? 'Dos lecturas con el mismo identificador. Puedes probar otra tarjeta.'
+        : 'El identificador cambió. Si usaste la misma tarjeta, prueba otra tarjeta.'
+      : 'Lectura correcta. Registros NDEF detectados: ' + card.records + '. Retira la tarjeta y vuelve a leerla para comparar.'
+    previous = previous ? undefined : card.id
+  } catch (e) {
+    result.textContent = e.message
+  } finally {
+    controller = null
+    button.textContent = previous ? 'Leer de nuevo' : 'Leer tarjeta'
+  }
+}
+
+</script></body></html>
