@@ -37,7 +37,7 @@ function login(mode){
  const setup=mode==='setup',consult=mode==='consult'
  main.innerHTML='<div class="auth"><div class="hero"><h1>Mi aula</h1><p>Reconoce cada avance de tu curso.</p></div><form class="card"><h1>'+
  (setup?'Configura tu acceso':consult?'Mi progreso':'Acceso docente')+'</h1>'+
- (setup?'<p>Copia el código que aparece en la ventana del servidor y crea tu contraseña.</p>'+field('Código de instalación','key','','text','autocomplete="off"'):'')+
+ (setup?(location.hostname.endsWith('.app.github.dev')?'<p>En el explorador de tu Codespace abre <b>data/instalacion.txt</b>. Copia el código aquí y elige tu contraseña. Usa datos ficticios para las pruebas.</p>':'<p>Copia el código que aparece en la ventana del servidor y crea tu contraseña.</p>')+field('Código de instalación','key','','text','autocomplete="off"'):'')+
  field(consult?'Código personal':setup?'Nueva contraseña (mínimo 12 caracteres)':'Contraseña','password','','password',setup?'minlength="12" autocomplete="new-password"':'autocomplete="'+(consult?'off':'current-password')+'"')+
  '<div class="actions"><button>'+(setup?'Crear acceso docente':consult?'Consultar saldo':'Ingresar')+'</button></div>'+
  (setup?'':btn(consult?'login':'consult',consult?'Soy docente':'Soy estudiante','','plain'))+'</form><p class="center" style="margin-top:20px"><a href="/prueba.html">Probar tarjeta NFC</a></p></div>'
@@ -190,7 +190,7 @@ async function start(){
  else login(status.configured?'login':'setup')
 }
 start().catch(()=>{
- main.innerHTML='<section class="card"><h1>Panel sin conexión</h1><p>Comprueba que Iniciar.cmd esté abierto en esta PC.</p><a href="./">Volver a intentar</a></section>'
+ main.innerHTML='<section class="card"><h1>Panel sin conexión</h1><p>Reanuda tu Codespace y revisa el puerto 3210. Si usas Windows en local, comprueba que Iniciar.cmd esté abierto.</p><a href="./">Volver a intentar</a></section>'
 })
 setInterval(async()=>{
  if(!state)return
