@@ -2,9 +2,14 @@
 
 Idea original de EduPuntos.
 
-## GitHub Pages y panel local
+## Pruebas web privadas en GitHub Codespaces
 
-La [portada pública](https://teacherpablo2024.github.io/app_colegionahuelcura/) usa el archivo index.html de la raíz. Ofrece una simulación en memoria y la prueba NFC. El botón **Abrir panel local** abre http://localhost:3210 en el mismo equipo, con sesión independiente de GitHub. En el teléfono necesitas el reenvío USB descrito más abajo o un servidor HTTPS.
+1. En [Codespaces](https://github.com/codespaces) reanuda el entorno de app_colegionahuelcura. Crear otro genera una base separada. La configuración de .devcontainer arranca el servidor automáticamente. Mantén privado el puerto 3210.
+2. En la pestaña Ports o Puertos abre la dirección HTTPS del puerto 3210 en otra pestaña. En el primer inicio abre data/instalacion.txt en el explorador del editor, copia el código y configura tu contraseña. No compartas ese archivo. El código cambia al reiniciar y se elimina al crear el docente. El registro técnico está en data/servidor.log.
+3. Abre la misma dirección en Chrome del A54 con la cuenta de GitHub propietaria. Usa datos ficticios. Prueba el rol de consulta cerrando primero la sesión docente en la aplicación. No prestes la cuenta de GitHub. El puerto privado requiere GitHub incluso para consulta.
+4. Ejecuta node --test test.mjs para probar con datos temporales. Para respaldar ejecuta node backup.mjs y descarga la copia de backups a almacenamiento protegido fuera de Codespaces. Detén el entorno al finalizar para limitar el consumo. Al eliminar o caducar el entorno se pierde la base. No es alojamiento permanente.
+
+La [portada pública](https://teacherpablo2024.github.io/app_colegionahuelcura/) mantiene la simulación y la prueba NFC. No expone el panel privado. La versión de Windows usa otra base sin sincronización.
 
 Para instalar el panel desde GitHub descarga el repositorio completo con **Code → Download ZIP** y extráelo a una carpeta nueva. Conserva la carpeta public junto a server.mjs. El servidor usa public/index.html y la base SQLite local. Descarga una copia nueva para probar actualizaciones, nunca reemplaces la carpeta data de un equipo en uso. Los archivos web sueltos de la primera carga en la raíz son anteriores a la restauración de public.
 

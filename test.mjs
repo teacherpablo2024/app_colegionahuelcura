@@ -1,11 +1,27 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {app} from './server.mjs'
+import {app,cloudOrigin} from './server.mjs'
 import {mkdtempSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {once} from 'node:events'
 import {randomUUID} from 'node:crypto'
+test('Codespaces · origen, sesión segura y rutas privadas',async t=>{
+ const origin=cloudOrigin({CODESPACES:'true',CODESPACE_NAME:'test'},3210)
+ assert.equal(origin,'https://test-3210.app.github.dev')
+ const {server,setup}=app(':memory:',origin,{forwardedPort:3210})
+ server.listen(0,'127.0.0.1')
+ await once(server,'listening')
+ t.after(()=>new Promise(done=>server.close(done)))
+ const url='http://127.0.0.1:'+server.address().port
+ assert.equal((await fetch(url+'/?test')).status,200)
+ assert.equal((await fetch(url+'/data/instalacion.txt')).status,404)
+ const send=source=>fetch(url+'/api/setup',{method:'POST',headers:{origin:source,'content-type':'application/json'},body:JSON.stringify({key:setup,password:randomUUID()})})
+ assert.equal((await send('https://example.org')).status,403)
+ const r=await send(origin)
+ assert.equal(r.status,200)
+ assert.match(r.headers.get('set-cookie'),/HttpOnly; SameSite=Strict;.*Secure/)
+})
 test('profepablo_stem · integración',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'profepablo_stem-'))
  let server,origin,setup,cookie=''

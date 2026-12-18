@@ -1,7 +1,7 @@
 import {DatabaseSync} from 'node:sqlite'
 import {randomBytes,createHash,scryptSync,timingSafeEqual} from 'node:crypto'
 import {createServer} from 'node:http'
-import {readFileSync,mkdirSync} from 'node:fs'
+import {readFileSync,mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {resolve,extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -17,7 +17,14 @@ function clean(s,max=80){
 function integer(n){check(Number.isSafeInteger(n)&&n>0);return n}
 function card(s){check(typeof s==='string'&&/^(?:[a-f0-9]{2}){3,32}$/.test(s));return hash(s)}
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'}
-export function app(file,origin){
+export function cloudOrigin(env,port){
+ if(env.CODESPACES!=='true')return null
+ const name=env.CODESPACE_NAME
+ const domain=env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN||'app.github.dev'
+ check(name&&/^[a-z0-9-]+$/.test(name)&&domain==='app.github.dev','Entorno de Codespaces inválido')
+ return 'https://'+name+'-'+port+'.'+domain
+}
+export function app(file,origin,{forwardedPort,setupPath}={}){
  const db=new DatabaseSync(file)
  const get=(q,...p)=>db.prepare(q).get(...p)
  const all=(q,...p)=>db.prepare(q).all(...p)
@@ -74,6 +81,7 @@ export function app(file,origin){
        check(pass.length>=12,'Usa al menos 12 caracteres')
        const salt=token()
        run('INSERT INTO teacher VALUES(1,?,?)',salt,scryptSync(pass,salt,64).toString('hex'))
+       if(setupPath)rmSync(setupPath,{force:true})
      }else if(action==='login'){
        const t=get('SELECT * FROM teacher')
        check(t&&timingSafeEqual(scryptSync(pass,t.salt,64),Buffer.from(t.hash,'hex')),'Acceso incorrecto',401)
@@ -146,8 +154,10 @@ export function app(file,origin){
    res.setHeader('Cache-Control','no-store')
    res.setHeader('Content-Type','application/json; charset=utf-8')
    try{
-     check(req.headers.host===new URL(origin).host,'Host inválido',403)
-     const path=req.url==='/'?'/index.html':req.url
+     const localProxy=forwardedPort&&['localhost','127.0.0.1','[::1]'].some(h=>req.headers.host===h+':'+server.address().port||req.headers.host===h)
+     check(req.headers.host===new URL(origin).host||localProxy,'Host inválido',403)
+     const resource=req.url.split('?')[0]
+     const path=resource==='/'?'/index.html':resource
      if(req.method==='GET'){
        check(/^\/[a-z]+\.(html|css|js|svg|webmanifest)$/.test(path),'No encontrado',404)
        let data
@@ -174,11 +184,14 @@ export function app(file,origin){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  mkdirSync('data',{recursive:true})
  const port=Number(process.env.PORT||3210)
- const origin=process.env.ORIGIN||'http://localhost:'+port
+ const cloud=cloudOrigin(process.env,port)
+ const origin=cloud||process.env.ORIGIN||'http://localhost:'+port
  check(origin==='http://localhost:'+port||(origin.startsWith('https://')&&new URL(origin).origin===origin),'Origen inválido')
- const {server,setup}=app('data/edu.sqlite',origin)
+ const setupPath=cloud?'data/instalacion.txt':undefined
+ const {server,setup}=app('data/edu.sqlite',origin,{forwardedPort:cloud?port:undefined,setupPath})
  server.listen(port,'127.0.0.1',()=>{
    console.log(origin)
-   if(setup)console.log('Código de instalación de un solo uso:',setup)
+   if(setupPath&&setup)writeFileSync(setupPath,setup+'\n',{mode:0o600})
+   else if(setup)console.log('Código de instalación de un solo uso:',setup)
  })
 }
