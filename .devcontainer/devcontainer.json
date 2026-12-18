@@ -9,6 +9,7 @@
       "onAutoForward": "notify"
     }
   },
-  "postStartCommand": "mkdir -p data && (nohup node server.mjs >data/servidor.log 2>&1 </dev/null &)",
+  "postStartCommand": ["node", ".devcontainer/start.mjs"],
+  "postAttachCommand": ["node", ".devcontainer/start.mjs"],
   "remoteUser": "node"
 }
