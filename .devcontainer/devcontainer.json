@@ -1,0 +1,14 @@
+{
+  "name": "profepablo_stem",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-24-bookworm",
+  "forwardPorts": [3210],
+  "portsAttributes": {
+    "3210": {
+      "label": "profepablo_stem",
+      "protocol": "http",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "mkdir -p data && (nohup node server.mjs >data/servidor.log 2>&1 </dev/null &)",
+  "remoteUser": "node"
+}
