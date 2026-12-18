@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5324ae">
+<title>Probar tarjeta · profepablo_stem · Idea original de EduPuntos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1fc;color:#261747;font:17px/1.55 system-ui;display:grid;min-height:100svh;place-items:center}
+main{background:white;width:min(92%,450px);border-radius:26px;overflow:hidden;box-shadow:0 14px 45px #3a177313;margin:24px auto}
+header{background:linear-gradient(130deg,#48209c,#7941e9);color:white;padding:24px 28px}
+header small{display:block;color:white}svg{display:block;margin:18px auto 6px;width:150px}
+section{padding:22px 28px}h1{font-size:1.55rem;line-height:1.2;margin:0}
+button{font:inherit;font-weight:650;color:white;border:0;background:#6026c9;border-radius:14px;padding:14px;width:100%;cursor:pointer}
+output{display:block;margin:18px 0;color:#492187;font-weight:550}
+small{color:#635976}a{color:#5621aa}
+</style>
+<main>
+<header><strong>✦ profepablo_stem</strong><small>Idea original de EduPuntos</small>
+<svg viewBox="0 0 180 116" fill="none" aria-hidden="true">
+<g transform="rotate(-12 90 58)"><rect x="24" y="18" width="132" height="80" rx="12" fill="#e6dcff"/>
+<rect x="36" y="45" width="26" height="20" rx="5" fill="#ffc85c"/>
+<path d="M104 51q5 7 0 14m8-20q9 13 0 26m8-32q14 19 0 38m8-44q19 25 0 50" stroke="#5624bd" stroke-width="5" stroke-linecap="round"/></g></svg>
+</header>
+<section><h1>Prueba tu tarjeta NFC</h1>
+<p>Activa NFC en el teléfono. Pulsa el botón, acepta el permiso y acerca una tarjeta a la parte trasera.</p>
+<button id="scan">Leer tarjeta</button>
+<output aria-live="polite" id="result"></output>
+<small>Solo lectura. No se guardan datos ni se modifican puntos. Al recargar se reinicia la prueba.</small>
+<p><a href="./">Volver a profepablo_stem</a></p></section>
+</main>
+<script type="module" src="./prueba.js"></script>
+</html>
