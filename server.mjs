@@ -165,7 +165,10 @@ export function app(file,origin,{forwardedPort,setupPath}={}){
        res.setHeader('Content-Type',types[extname(path)]+'; charset=utf-8')
        return res.end(data)
      }
-     check(req.method==='POST'&&req.headers.origin===origin&&req.headers['content-type']==='application/json'&&path.startsWith('/api/'),'Solicitud inválida',403)
+     // Codespaces can rewrite Origin to the loopback destination of the tunnel.
+     const fromTunnel=forwardedPort&&req.headers['sec-fetch-site']==='same-origin'&&
+       ['localhost','127.0.0.1','[::1]'].some(h=>req.headers.origin==='http://'+h+':'+server.address().port)
+     check(req.method==='POST'&&(req.headers.origin===origin||fromTunnel)&&req.headers['content-type']==='application/json'&&path.startsWith('/api/'),'Solicitud inválida',403)
      let raw=''
      req.setEncoding('utf8')
      for await(const chunk of req){raw+=chunk;check(raw.length<4096)}
