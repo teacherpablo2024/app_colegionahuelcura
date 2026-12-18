@@ -18,7 +18,7 @@ const kinds={award:'Asignación',reward:'Canje',fix:'Corrección'}
 let state,page='students',selected,archived=false,timer,busy=false,reader
 function toast(s){clearTimeout(timer);$('#notice').textContent=s;timer=setTimeout(()=>$('#notice').textContent='',4500)}
 async function api(action,body={}){
- const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const r=await fetch('/api/'+action,{method:'POST',mode:'same-origin',headers:{'Content-Type':'application/json','X-Panel-Origin':location.origin},body:JSON.stringify(body)})
  const data=await r.json()
  if(!r.ok){
    if(r.status===401&&state){dialog.close();login('login')}
