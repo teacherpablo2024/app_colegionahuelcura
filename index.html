@@ -72,25 +72,78 @@ summary{cursor:pointer;color:#5323b4;font-weight:700;padding:12px 0}
 details{margin-top:16px}
 details p{margin-top:8px}
 details.card{padding:8px 16px}
+.launch{display:block;background:white;color:#4b1da2;font-weight:700;border-radius:12px;text-align:center;text-decoration:none;padding:12px 8px}
+.hero{padding-right:35%}
+.hero h1{font-size:clamp(1.35rem,5vw,1.8rem)}
+.card h2{margin:0 0 8px}
+.card{margin-bottom:12px}
+.card button{width:100%}
+.actions button{flex:1 1 160px}
+.actions{margin-bottom:6px}
+@media(max-width:420px){.hero{background-size:30%,cover;padding-right:31%}.launch{font-size:14px}}
 </style></head>
 <body><header><div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIzNCIgZmlsbD0iIzYwMmJkMCIvPgo8cGF0aCBkPSJNNjQgMTggNzkgNDggMTEyIDUzIDg4IDc2IDk0IDEwOSA2NCA5MyAzNCAxMDkgNDAgNzYgMTYgNTMgNDkgNDhaIiBzdHJva2U9IiNmZmNlNTIiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmY2U1MiIvPgo8cGF0aCBkPSJNNTEgNjggNjEgNzggODAgNTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU1MjJiZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K" width="36" height="36" alt=""><span>profepablo_stem<small>Idea original de EduPuntos</small></span></div></header>
 <main>
-<section class="hero"><small>Prueba de compatibilidad</small><h1>Tarjeta NFC</h1>
-<p>Activa NFC y acerca la tarjeta a la parte trasera del celular.</p>
-<button id="scan" type="button">Leer tarjeta</button></section>
+<section class="hero"><small>Acceso local</small><h1>Panel docente</h1>
+<p>En la PC donde abriste Iniciar.cmd</p>
+<a class="launch" href="http://localhost:3210/" rel="noreferrer noopener" target="_blank">Abrir panel local ↗</a></section>
+<section class="card"><h2>Prueba NFC</h2>
+<p>Activa NFC en Android, pulsa el botón y acerca la tarjeta al teléfono.</p>
+<button id="scan" type="button">Leer tarjeta</button>
 <output id="result" aria-live="polite"></output>
 <noscript>Activa JavaScript para leer tarjetas.</noscript>
-<small>Usa Chrome en Android. La prueba no guarda identificadores ni modifica puntos.</small>
-<h2>Mi aula · Ejemplo</h2>
-<div class="row"><span class="avatar">AL</span><b>Ana López<small>7° A · Perfil ficticio</small></b><span class="tag">15 pts</span></div>
-<details class="card"><summary>Ver historial de ejemplo</summary>
+<small>Usa Chrome. Esta lectura no registra tarjetas ni cambia saldos.</small></section>
+<h2>Mi aula · Simulación</h2>
+<p>Prueba una entrega o un canje. Los cambios se borran al recargar y no llegan al panel local.</p>
+<div class="row"><span class="avatar">AL</span><b>Ana López<small>7° A · Perfil ficticio</small></b><span class="tag" id="balance">15 pts</span></div>
+<div class="actions"><button id="give">Participación +5</button><button id="redeem" class="soft">Elegir música −20</button></div>
+<small id="hint" role="status"></small>
+<details class="card" open><summary>Historial de ejemplo</summary>
+<div id="history">
 <div class="between"><p>Participación</p><p class="plus">+5 pts</p></div>
 <div class="between"><p>Trabajo en equipo</p><p class="plus">+10 pts</p></div>
-</details>
+</div></details>
 <details class="card"><summary>¿Cómo entro al panel docente?</summary>
 <p>El panel funciona en la PC del docente. Abre Iniciar.cmd en la carpeta del proyecto y visita <strong>http://localhost:3210</strong> en esa misma PC.</p>
-<p>Esta página pública solo permite probar tarjetas y ver un ejemplo.</p></details>
+<p>En el celular, localhost apunta al propio teléfono. La página pública no tiene acceso a los datos de tu PC.</p></details>
+<dialog aria-labelledby="question"><form method="dialog"><h2 id="question"></h2><p id="newBalance"></p>
+<div class="actions"><button value="cancel" class="soft" autofocus>Cancelar</button><button value="ok">Confirmar</button></div></form></dialog>
 </main><script>
+const byId=id=>document.getElementById(id)
+const modal=document.querySelector('dialog')
+let balance=15,pending=null
+function updateDemo(){
+  byId('balance').textContent=balance+' pts'
+  byId('redeem').disabled=balance<20
+  byId('hint').textContent=balance<20?'Faltan '+(20-balance)+' pts para canjear.':'Ya puedes canjear el premio.'
+}
+function review(reason,amount){
+  if(pending||balance+amount<0)return
+  pending={reason,amount}
+  byId('question').textContent='Simular · '+reason
+  byId('newBalance').textContent='Saldo de ejemplo: '+balance+' → '+(balance+amount)+' pts'
+  modal.returnValue='cancel'
+  modal.showModal()
+}
+byId('give').onclick=()=>review('Participación',5)
+byId('redeem').onclick=()=>review('Elegir música',-20)
+modal.onclose=()=>{
+  const movement=pending
+  pending=null
+  if(!movement||modal.returnValue!=='ok')return
+  const {amount,reason}=movement
+  balance+=amount
+  const row=document.createElement('div')
+  row.className='between'
+  const name=document.createElement('p'),delta=document.createElement('p')
+  name.textContent=reason
+  delta.className=amount>0?'plus':'minus'
+  delta.textContent=(amount>0?'+':'')+amount+' pts'
+  row.append(name,delta)
+  byId('history').prepend(row)
+  updateDemo()
+}
+updateDemo()
 // Solo lectura. Un identificador sirve para buscar, nunca para autenticar.
 function readCard(signal, timeout = 20000) {
   if (!window.isSecureContext || location.protocol === 'file:') {

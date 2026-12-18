@@ -2,6 +2,12 @@
 
 Idea original de EduPuntos.
 
+## GitHub Pages y panel local
+
+La [portada pública](https://teacherpablo2024.github.io/app_colegionahuelcura/) usa el archivo index.html de la raíz. Ofrece una simulación en memoria y la prueba NFC. El botón **Abrir panel local** abre http://localhost:3210 en el mismo equipo, con sesión independiente de GitHub. En el teléfono necesitas el reenvío USB descrito más abajo o un servidor HTTPS.
+
+Para instalar el panel desde GitHub descarga el repositorio completo con **Code → Download ZIP** y extráelo a una carpeta nueva. Conserva la carpeta public junto a server.mjs. El servidor usa public/index.html y la base SQLite local. Descarga una copia nueva para probar actualizaciones, nunca reemplaces la carpeta data de un equipo en uso. Los archivos web sueltos de la primera carga en la raíz son anteriores a la restauración de public.
+
 Piloto local para un docente. Necesita el servidor activo. No hay sincronización en la nube ni operaciones sin conexión. Usa datos ficticios hasta validar el teléfono, los respaldos y las condiciones de uso del colegio.
 
 ## Primer inicio en Windows
